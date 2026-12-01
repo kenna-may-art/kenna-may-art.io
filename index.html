@@ -33,6 +33,10 @@
     .project-thumbnail-copy p{color:var(--muted);font-size:1.05rem;line-height:1.5;margin:0 0 .75rem}
     .project-thumbnail-copy .text-link{font-size:.93rem}
     @media(max-width:600px){.project-thumbnails{grid-template-columns:1fr;max-width:440px;gap:2rem}.home-work .section-heading{max-width:440px}}
+    .home-timelapses { width: 100%; max-width: 30rem; margin-inline: auto; text-align: center; }
+    .home-timelapses .section-heading { justify-content: center; margin-bottom: 1rem; }
+    .timelapse-player { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border: 1px solid var(--line); background: #10141c; }
+    .home-timelapses .text-link { display: inline-block; margin-top: .75rem; }
   </style>
 </head>
 <body>
@@ -79,6 +83,14 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="section home-timelapses" id="timelapses" aria-labelledby="timelapses-title">
+        <div class="section-heading"><div><h2 id="timelapses-title">Work Timelapses</h2></div></div>
+        <iframe class="timelapse-player" src="https://www.youtube-nocookie.com/embed/uLjv5Q_zpms"
+          title="Kenna May’s work timelapses" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <a class="text-link" href="https://youtu.be/uLjv5Q_zpms" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="section about-section" id="about" aria-labelledby="about-title"><div class="about-image"><img src="assets/kenna-portrait.webp" alt="Portrait of Kenna May"></div><div class="about-copy"><p class="eyebrow">About me</p><h2 id="about-title">Hi, I’m Kenna.</h2><p>I’m a 2D game artist and multimedia designer based in Anaheim, California. I’m interested in story-driven games where characters, environments, interface, and sound all help create the same feeling.</p><p>I made Mechanical Heart as a solo developer, from visual development through narrative implementation and audio. I’m seeking junior game art and multimedia roles where I can contribute across disciplines and keep growing as a visual developer.</p><a class="button button-secondary" href="mailto:kennamayphone@gmail.com">Email me</a></div></section>
