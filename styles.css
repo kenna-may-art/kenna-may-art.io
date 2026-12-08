@@ -97,3 +97,6 @@
 .gallery-wall-card.is-contained img{object-fit:contain;background:#23242a}
 @media(max-width:800px){.gallery-wall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:520px){.gallery-wall-top{display:block}.gallery-wall-top .text-link{display:inline-block;margin-top:1rem}.gallery-wall-grid{grid-template-columns:1fr;gap:12px}}
+
+.developing-work-link { margin-top: .75rem; padding: .5rem .8rem; font-size: .9rem; }
+
