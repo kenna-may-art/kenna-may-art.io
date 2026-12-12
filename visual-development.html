@@ -26,9 +26,13 @@
     }
     .gallery-filters button[aria-pressed="true"] { background: #e9d9ae; color: #10141c; }
     .gallery-filters button:focus-visible { outline: 2px solid #e9d9ae; outline-offset: 3px; }
+    .gallery-video-card { margin: 0; }
+    .gallery-video-card video { display: block; width: 100%; height: auto; border-radius: .4rem; }
+    .gallery-video-card figcaption { margin-top: .5rem; }
+    .gallery-video-card[hidden] { display: none; }
     .gallery-filters[hidden], .gallery-wall-card[hidden] { display: none; }
   </style>
-  <script src="site.js?v=gallery-filters" defer></script>
+  <script src="site.js?v=gallery-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to gallery</a>
@@ -43,6 +47,7 @@
         <button type="button" data-gallery-filter="character" aria-controls="gallery-artwork" aria-pressed="false">Character Designs</button>
         <button type="button" data-gallery-filter="mechanical" aria-controls="gallery-artwork" aria-pressed="false">Mechanical Designs</button>
         <button type="button" data-gallery-filter="ui" aria-controls="gallery-artwork" aria-pressed="false">UI Design</button>
+        <button type="button" data-gallery-filter="3d" aria-controls="gallery-artwork" aria-pressed="false">3D</button>
         <button type="button" data-gallery-filter="illustration" aria-controls="gallery-artwork" aria-pressed="false">Illustration</button>
       </div>
       <p id="gallery-filter-status" class="sr-only" role="status"></p>
@@ -72,6 +77,13 @@
         <figure data-gallery-category="character" class="gallery-wall-card is-contained"><button class="art-button" type="button" data-full="assets/gallery-collector-concept.webp" data-caption="Collector early concept" aria-label="Enlarge Collector early concept"><img src="assets/gallery-collector-concept.webp" alt="Early full-body and portrait studies of the Collector"></button><figcaption class="sr-only">Collector early concept</figcaption></figure>
         <figure data-gallery-category="character" class="gallery-wall-card is-contained" id="character-process-gallery"><button class="art-button" type="button" data-full="Images/caster-process-sheet.png" data-caption="Caster · Character process sheet" aria-label="Enlarge Caster character process sheet"><img src="Images/caster-process-sheet.png" alt="Caster process sheet with concept sketches, tonal studies, silhouettes, final sprite, and a Ren’Py dialogue scene" width="1920" height="1200" loading="lazy" decoding="async"></button><figcaption class="sr-only">Caster · Character process sheet</figcaption></figure>
         <figure data-gallery-category="character" class="gallery-wall-card is-contained"><button class="art-button" type="button" data-full="assets/collector-process-sheet.webp" data-caption="The Collector · Character process sheet" aria-label="Enlarge the Collector character process sheet"><img src="assets/collector-process-sheet-thumb.webp" alt="Collector process sheet with concept sketches, tonal studies, silhouettes, final cloaked sprite, and a Ren’Py scene with Caster" width="1280" height="720" loading="lazy" decoding="async"></button><figcaption class="sr-only">The Collector · Character process sheet</figcaption></figure>
+        <figure class="gallery-video-card" data-gallery-category="3d">
+          <video controls playsinline preload="metadata" width="754" height="454" aria-labelledby="turntable-title">
+            <source src="assets/3d-model-turntable.mp4" type="video/mp4">
+            <a href="assets/3d-model-turntable.mp4">Download the 3D model turntable</a>
+          </video>
+          <figcaption><strong id="turntable-title">3D Model Turntable</strong><br>Model by Kenna May · Original design by Cory Loftis</figcaption>
+        </figure>
       </div>
     </main>
     <footer class="site-footer" id="contact"><div><span class="footer-title">Kenna May</span><p>2D game artist &amp; multimedia designer</p>

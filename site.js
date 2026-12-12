@@ -45,12 +45,14 @@
 
       const category = button.dataset.galleryFilter;
       buttons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-      cards.forEach(card => {
+      const visibleCards = cards.filter(card => {
         card.hidden = category !== 'all' && !card.dataset.galleryCategory.split(' ').includes(category);
+        if (card.hidden) card.querySelector('video')?.pause();
+        return !card.hidden;
       });
       triggers = allTriggers.filter(trigger => !trigger.closest('[data-gallery-category]')?.hidden);
-      empty.hidden = triggers.length > 0;
-      status.textContent = triggers.length === 1 ? '1 artwork shown' : `${triggers.length} artworks shown`;
+      empty.hidden = visibleCards.length > 0;
+      status.textContent = visibleCards.length === 1 ? '1 artwork shown' : `${visibleCards.length} artworks shown`;
     });
     filters.hidden = false;
   }
