@@ -1,9 +1,10 @@
 (() => {
-  const triggers = [...document.querySelectorAll('[data-full]')];
+  const allTriggers = [...document.querySelectorAll('[data-full]')];
   const dialog = document.getElementById('art-dialog');
   const image = document.getElementById('lightbox-image');
   const caption = document.getElementById('lightbox-caption');
   const count = document.getElementById('lightbox-count');
+  let triggers = allTriggers;
   let current = 0;
   let opener = null;
 
@@ -16,9 +17,9 @@
     count.textContent = `${current + 1} / ${triggers.length}`;
   }
 
-  triggers.forEach((trigger, index) => trigger.addEventListener('click', () => {
+  allTriggers.forEach(trigger => trigger.addEventListener('click', () => {
     opener = trigger;
-    show(index);
+    show(triggers.indexOf(trigger));
     dialog.showModal();
     document.getElementById('lightbox-close').focus();
   }));
@@ -31,5 +32,28 @@
   });
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { image.removeAttribute('src'); opener?.focus(); });
+  const filters = document.querySelector('.gallery-filters');
+  if (filters) {
+    const buttons = [...filters.querySelectorAll('button')];
+    const cards = [...document.querySelectorAll('[data-gallery-category]')];
+    const empty = document.getElementById('gallery-empty');
+    const status = document.getElementById('gallery-filter-status');
+
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-gallery-filter]');
+      if (!button) return;
+
+      const category = button.dataset.galleryFilter;
+      buttons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      cards.forEach(card => {
+        card.hidden = category !== 'all' && !card.dataset.galleryCategory.split(' ').includes(category);
+      });
+      triggers = allTriggers.filter(trigger => !trigger.closest('[data-gallery-category]')?.hidden);
+      empty.hidden = triggers.length > 0;
+      status.textContent = triggers.length === 1 ? '1 artwork shown' : `${triggers.length} artworks shown`;
+    });
+    filters.hidden = false;
+  }
+
   document.getElementById('year').textContent = String(new Date().getFullYear());
 })();
