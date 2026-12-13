@@ -36,6 +36,10 @@
   if (filters) {
     const buttons = [...filters.querySelectorAll('button')];
     const cards = [...document.querySelectorAll('[data-gallery-category]')];
+    const gallery = document.getElementById('gallery-artwork');
+    const categoryOrder = [...cards].sort((first, second) =>
+      Number(first.dataset.categoryOrder ?? cards.length) - Number(second.dataset.categoryOrder ?? cards.length)
+    );
     const empty = document.getElementById('gallery-empty');
     const status = document.getElementById('gallery-filter-status');
 
@@ -45,12 +49,23 @@
 
       const category = button.dataset.galleryFilter;
       buttons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-      const visibleCards = cards.filter(card => {
+      const orderedCards = category === 'all' ? cards : categoryOrder;
+      if (gallery && cards.some(card => card.hasAttribute('data-category-order'))) {
+        let next = gallery.firstElementChild;
+        orderedCards.forEach(card => {
+          if (card === next) {
+            next = next.nextElementSibling;
+          } else {
+            gallery.insertBefore(card, next);
+          }
+        });
+      }
+      const visibleCards = orderedCards.filter(card => {
         card.hidden = category !== 'all' && !card.dataset.galleryCategory.split(' ').includes(category);
         if (card.hidden) card.querySelector('video')?.pause();
         return !card.hidden;
       });
-      triggers = allTriggers.filter(trigger => !trigger.closest('[data-gallery-category]')?.hidden);
+      triggers = [...document.querySelectorAll('[data-full]')].filter(trigger => !trigger.closest('[data-gallery-category]')?.hidden);
       empty.hidden = visibleCards.length > 0;
       status.textContent = visibleCards.length === 1 ? '1 artwork shown' : `${visibleCards.length} artworks shown`;
     });
