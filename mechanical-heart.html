@@ -84,6 +84,42 @@
 
     .scene-illustration img {
       height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #0b0d13;
+    }
+
+    .scene-illustration figure {
+      margin: 0;
+    }
+
+    .scene-illustration figure + figure {
+      margin-top: 1rem;
+    }
+
+    .scene-controls:not([hidden]) {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+    }
+
+    .scene-controls button {
+      width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: #171b24;
+      color: var(--gold);
+    }
+
+    .scene-controls button:hover {
+      border-color: var(--gold);
+    }
+
+    .scene-count {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .scene-illustration figcaption {
@@ -169,12 +205,20 @@
           </div>
         </article>
 
-        <figure class="scene-illustration" id="caster-in-the-rain">
-          <button class="art-button" type="button" data-full="assets/caster-in-the-rain.webp" data-caption="Caster in the Rain · Scene illustration" aria-label="Enlarge Caster in the Rain">
-            <img src="assets/caster-in-the-rain.webp" alt="Caster bows his head in the rain outside a glowing arcade window and streetlamp" width="2048" height="1151" loading="lazy" decoding="async">
-          </button>
-          <figcaption>Caster in the Rain · Scene illustration</figcaption>
-        </figure>
+        <section class="scene-illustration" id="caster-in-the-rain" aria-label="Mechanical Heart scenes">
+          <figure data-scene-slide>
+            <button class="art-button" type="button" data-full="assets/caster-in-the-rain.webp" data-caption="Caster in the Rain · Scene illustration" aria-label="Enlarge Caster in the Rain">
+              <img src="assets/caster-in-the-rain.webp" alt="Caster bows his head in the rain outside a glowing arcade window and streetlamp" width="2048" height="1151" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Caster in the Rain · Scene illustration</figcaption>
+          </figure>
+          <figure data-scene-slide><button class="art-button" type="button" data-full="assets/shop-renpy-scene.webp" data-caption="Caster in the Clock Shop · In-game screenshot" aria-label="Enlarge the shop scene running in Ren’Py"><img src="assets/shop-renpy-scene-thumb.webp" alt="Mechanical Heart running in Ren’Py with Caster in the clock shop and the dialogue line Ah- That one isn't for you" width="1140" height="681" loading="lazy" decoding="async"></button><figcaption>Caster in the Clock Shop · In-game screenshot</figcaption></figure>
+          <div class="scene-controls" hidden>
+            <button type="button" data-scene-step="-1" aria-label="Previous scene">←</button>
+            <span class="scene-count" role="status" aria-atomic="true"></span>
+            <button type="button" data-scene-step="1" aria-label="Next scene">→</button>
+          </div>
+        </section>
 
         <section class="ui-showcase" id="ui" aria-labelledby="ui-title">
           <div class="ui-intro"><span class="feature-number">03 / Interface design</span><h3 id="ui-title">UI &amp; UX Design</h3><p>I explored menu hierarchy, recurring card motifs, and transition imagery before settling on the title screen used in the demo. The interface carries the same theatrical, mechanical tone as the characters and environments.</p></div>
@@ -208,12 +252,11 @@
         </div>
 
         <div class="process-group" id="environment-process">
-          <div class="process-intro"><h3>Building the shop</h3><p>I built the layout and value structure before taking the finished background into Ren’Py with Caster and dialogue.</p></div>
+          <div class="process-intro"><h3>Building the shop</h3><p>I built the layout and value structure before taking the finished background into Ren’Py with Caster and dialogue.</p><a class="text-link" id="view-clock-shop-scene" href="#caster-in-the-rain">See the scene in Ren’Py</a></div>
           <div class="process-gallery three-up environment-pipeline">
             <figure><button class="art-button" type="button" data-full="assets/shop-thumbnail.webp" data-caption="Ash &amp; Cog · layout sketch" aria-label="Enlarge shop layout sketch"><img src="assets/shop-thumbnail.webp" alt="Line drawing of the shop's workbench and shelves" width="1200" height="675" loading="lazy" decoding="async"></button><figcaption>01 · Layout sketch</figcaption></figure>
             <figure><button class="art-button" type="button" data-full="assets/shop-value.webp" data-caption="Ash &amp; Cog · value and form study" aria-label="Enlarge shop value study"><img src="assets/shop-value.webp" alt="Pale grayscale block-in of the shop interior" width="1200" height="675" loading="lazy" decoding="async"></button><figcaption>02 · Value study</figcaption></figure>
             <figure><button class="art-button" type="button" data-full="assets/shop-game.webp" data-caption="Ash &amp; Cog · exported game background" aria-label="Enlarge exported shop background"><img src="assets/shop-game.webp" alt="The completed clock shop background in its red, low-lit state" width="1500" height="844" loading="lazy" decoding="async"></button><figcaption>03 · Exported background</figcaption></figure>
-            <figure class="pipeline-in-game"><button class="art-button" type="button" data-full="assets/shop-renpy-scene.webp" data-caption="Ash &amp; Cog · running in Ren’Py" aria-label="Enlarge the shop scene running in Ren’Py"><img src="assets/shop-renpy-scene-thumb.webp" alt="Mechanical Heart running in Ren’Py with Caster in the clock shop and the dialogue line Ah- That one isn't for you" width="1140" height="681" loading="lazy" decoding="async"></button><figcaption><strong>04 · In Ren’Py</strong><span>The background, character sprite, and dialogue brought together in a playable scene.</span></figcaption></figure>
           </div>
         </div>
       </section>
@@ -230,5 +273,30 @@
   </div>
 
   <dialog class="lightbox" id="art-dialog" aria-label="Artwork preview"><div class="lightbox-toolbar"><span id="lightbox-caption"></span><button id="lightbox-close" type="button" aria-label="Close artwork preview">Close ✕</button></div><div class="lightbox-view"><button id="lightbox-prev" class="lightbox-arrow" type="button" aria-label="Previous artwork">‹</button><img id="lightbox-image" alt=""><button id="lightbox-next" class="lightbox-arrow" type="button" aria-label="Next artwork">›</button></div><span class="lightbox-count" id="lightbox-count"></span></dialog>
+  <script>
+    (() => {
+      const carousel = document.getElementById('caster-in-the-rain');
+      const slides = [...carousel.querySelectorAll('[data-scene-slide]')];
+      const controls = carousel.querySelector('.scene-controls');
+      const count = controls.querySelector('.scene-count');
+      let current = 0;
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, position) => {
+          slide.hidden = position !== current;
+        });
+        count.textContent = `${current + 1} / ${slides.length}`;
+        count.setAttribute('aria-label', `Scene ${current + 1} of ${slides.length}`);
+      }
+
+      controls.querySelectorAll('[data-scene-step]').forEach(button => {
+        button.addEventListener('click', () => show(current + Number(button.dataset.sceneStep)));
+      });
+      document.getElementById('view-clock-shop-scene').addEventListener('click', () => show(1));
+      show(0);
+      controls.hidden = false;
+    })();
+  </script>
 </body>
 </html>
