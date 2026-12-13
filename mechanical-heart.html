@@ -71,6 +71,26 @@
         height: clamp(175px, 42vw, 225px);
       }
     }
+
+    .scene-illustration {
+      max-width: 720px;
+      margin: 1.5rem auto;
+    }
+
+    .scene-illustration .art-button {
+      height: auto;
+      border: 1px solid var(--line);
+    }
+
+    .scene-illustration img {
+      height: auto;
+    }
+
+    .scene-illustration figcaption {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
   </style>
   <script src="site.js" defer></script>
 </head>
@@ -148,6 +168,13 @@
             </button>
           </div>
         </article>
+
+        <figure class="scene-illustration" id="caster-in-the-rain">
+          <button class="art-button" type="button" data-full="assets/caster-in-the-rain.webp" data-caption="Caster in the Rain · Scene illustration" aria-label="Enlarge Caster in the Rain">
+            <img src="assets/caster-in-the-rain.webp" alt="Caster bows his head in the rain outside a glowing arcade window and streetlamp" width="2048" height="1151" loading="lazy" decoding="async">
+          </button>
+          <figcaption>Caster in the Rain · Scene illustration</figcaption>
+        </figure>
 
         <section class="ui-showcase" id="ui" aria-labelledby="ui-title">
           <div class="ui-intro"><span class="feature-number">03 / Interface design</span><h3 id="ui-title">UI &amp; UX Design</h3><p>I explored menu hierarchy, recurring card motifs, and transition imagery before settling on the title screen used in the demo. The interface carries the same theatrical, mechanical tone as the characters and environments.</p></div>
