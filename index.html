@@ -18,6 +18,10 @@
     .home-work .section-heading{max-width:1100px;margin:0 auto 1.75rem}
     .home-work .section-heading h2{font-size:clamp(1.9rem,2.8vw,2.6rem)}
     .project-thumbnails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,2rem);max-width:1100px;margin-inline:auto;align-items:start}
+    .featured-artwork{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:2.5rem}
+    .featured-artwork .project-thumbnail-art{aspect-ratio:16/9}
+    .featured-artwork .project-thumbnail-scene{object-fit:contain}
+    @media(max-width:760px){.featured-artwork{grid-template-columns:1fr;max-width:440px}}
     .project-thumbnail{min-width:0}
     .project-thumbnail-art{display:block;position:relative;isolation:isolate;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#171b24}
     a.project-thumbnail-art{transition:border-color .2s}
@@ -63,7 +67,36 @@
       </section>
 
       <section class="section home-work" id="work" aria-labelledby="home-work-title">
-        <div class="section-heading"><div><p class="eyebrow">Portfolio</p><h2 id="home-work-title">My Creations</h2></div></div>
+        <div class="section-heading"><div><p class="eyebrow">Portfolio</p><h2 id="home-work-title">Selected Work</h2></div></div>
+        <div class="project-thumbnails featured-artwork">
+          <article class="project-thumbnail">
+            <a class="project-thumbnail-art" href="mechanical-heart.html#character-process" aria-label="Caster · Character design · Concept to final sprite">
+              <img class="project-thumbnail-scene" src="Images/caster-process-sheet.png" alt="Caster character design process sheet" decoding="async">
+            </a>
+            <div class="project-thumbnail-copy">
+              <h3><a href="mechanical-heart.html#character-process">Caster</a></h3>
+              <p>Character design · Concept to final sprite</p>
+            </div>
+          </article>
+          <article class="project-thumbnail">
+            <a class="project-thumbnail-art" href="mechanical-heart.html#environment-process" aria-label="Ash &amp; Cog Repairs · Environment art · Layout to playable scene">
+              <img class="project-thumbnail-scene" src="assets/shop-game.webp" alt="Finished red-lit clock shop background" decoding="async">
+            </a>
+            <div class="project-thumbnail-copy">
+              <h3><a href="mechanical-heart.html#environment-process">Ash &amp; Cog Repairs</a></h3>
+              <p>Environment art · Layout to playable scene</p>
+            </div>
+          </article>
+          <article class="project-thumbnail">
+            <a class="project-thumbnail-art" href="mechanical-heart.html#ui" aria-label="Mechanical Heart Title Screen · UI design · Finished game menu">
+              <img class="project-thumbnail-scene" src="assets/menu-ui.webp" alt="Mechanical Heart title screen with an illustrated anatomical heart" decoding="async">
+            </a>
+            <div class="project-thumbnail-copy">
+              <h3><a href="mechanical-heart.html#ui">Mechanical Heart Title Screen</a></h3>
+              <p>UI design · Finished game menu</p>
+            </div>
+          </article>
+        </div>
         <div class="project-thumbnails">
           <article class="project-thumbnail">
             <a class="project-thumbnail-art project-thumbnail-mechanical" href="mechanical-heart.html" aria-label="View the Mechanical Heart case study">
